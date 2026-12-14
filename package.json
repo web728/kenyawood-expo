@@ -8,7 +8,7 @@
     "predev": "node scripts/generate-image-manifest.mjs",
     "dev": "next dev",
     "prebuild": "node scripts/generate-image-manifest.mjs",
-    "build": "next build",
+   "build": "next build --webpack",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "db:indexes": "node scripts/create-indexes.mjs",
