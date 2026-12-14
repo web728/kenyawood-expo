@@ -5,8 +5,7 @@ import { presentRows } from '@/lib/forms/present';
 import type { FormKind } from '@/lib/validation/schemas';
 
 /**
- * All website form submissions are saved
- * inside one Google Sheets tab.
+ * Single Google Sheet tab for all website enquiries.
  */
 
 const SHEET_TAB = 'Website Enquiries';
@@ -81,6 +80,14 @@ let cachedAccount: ServiceAccount | undefined;
 let cachedToken:
   | {
       value: string;
+      expires: number;
+    }
+  | undefined;
+
+let cachedSheet:
+  | {
+      spreadsheetId: string;
+      sheetId: number;
       expires: number;
     }
   | undefined;
@@ -283,6 +290,159 @@ function formatDateTime(date: Date): string {
 }
 
 /**
+ * Get and cache the numeric Google Sheet tab ID.
+ */
+
+async function getSheetTabId(
+  spreadsheetId: string,
+): Promise<number> {
+  if (
+    cachedSheet &&
+    cachedSheet.spreadsheetId === spreadsheetId &&
+    cachedSheet.expires > Date.now()
+  ) {
+    return cachedSheet.sheetId;
+  }
+
+  const fields = encodeURIComponent(
+    'sheets(properties(sheetId,title))',
+  );
+
+  const res = await fetch(
+    `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}?fields=${fields}`,
+    {
+      headers: {
+        Authorization: `Bearer ${await accessToken()}`,
+      },
+      signal: AbortSignal.timeout(8_000),
+      cache: 'no-store',
+    },
+  );
+
+  if (!res.ok) {
+    throw new Error(
+      `Unable to fetch sheet properties: ${res.status} ${
+        (await res.text()).slice(0, 300)
+      }`,
+    );
+  }
+
+  const data = (await res.json()) as {
+    sheets?: {
+      properties: {
+        sheetId: number;
+        title: string;
+      };
+    }[];
+  };
+
+  const sheet = data.sheets?.find(
+    (item) => item.properties.title === SHEET_TAB,
+  );
+
+  if (!sheet) {
+    throw new Error(`Sheet "${SHEET_TAB}" not found`);
+  }
+
+  cachedSheet = {
+    spreadsheetId,
+    sheetId: sheet.properties.sheetId,
+    expires: Date.now() + 10 * 60 * 1000,
+  };
+
+  return cachedSheet.sheetId;
+}
+
+/**
+ * Reset only the newly inserted row background to white.
+ * Existing rows and other cell formatting remain unchanged.
+ */
+
+async function resetRowBackground(
+  spreadsheetId: string,
+  updatedRange: string,
+): Promise<void> {
+  const rowMatch = updatedRange.match(
+    /!\$?[A-Z]+\$?(\d+)(?::\$?[A-Z]+\$?\d+)?$/i,
+  );
+
+  if (!rowMatch) {
+    throw new Error(
+      `Unable to identify inserted row: ${updatedRange}`,
+    );
+  }
+
+  const rowIndex = Number(rowMatch[1]) - 1;
+
+  // Never modify the header row.
+  if (rowIndex < 1) {
+    throw new Error('Refusing to format the header row');
+  }
+
+  const sheetId = await getSheetTabId(spreadsheetId);
+
+  const white = {
+    red: 1,
+    green: 1,
+    blue: 1,
+  };
+
+  const res = await fetch(
+    `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}:batchUpdate`,
+    {
+      method: 'POST',
+
+      headers: {
+        Authorization: `Bearer ${await accessToken()}`,
+        'Content-Type': 'application/json',
+      },
+
+      body: JSON.stringify({
+        requests: [
+          {
+            repeatCell: {
+              range: {
+                sheetId,
+                startRowIndex: rowIndex,
+                endRowIndex: rowIndex + 1,
+                startColumnIndex: 0,
+                endColumnIndex: SHEET_HEADERS.length,
+              },
+
+              cell: {
+                userEnteredFormat: {
+                  backgroundColor: white,
+                  backgroundColorStyle: {
+                    rgbColor: white,
+                  },
+                },
+              },
+
+              fields:
+                'userEnteredFormat.backgroundColor,' +
+                'userEnteredFormat.backgroundColorStyle',
+            },
+          },
+        ],
+      }),
+
+      signal: AbortSignal.timeout(8_000),
+      cache: 'no-store',
+    },
+  );
+
+  if (!res.ok) {
+    cachedSheet = undefined;
+
+    throw new Error(
+      `Row background reset failed: ${res.status} ${
+        (await res.text()).slice(0, 300)
+      }`,
+    );
+  }
+}
+
+/**
  * Append any website form submission to the
  * Website Enquiries tab.
  */
@@ -295,6 +455,12 @@ export async function appendToSheet(
 ): Promise<void> {
   if (!sheetsConfigured()) {
     throw new Error('Google Sheets is not configured');
+  }
+
+  const sheetId = process.env.GOOGLE_SHEET_ID;
+
+  if (!sheetId) {
+    throw new Error('GOOGLE_SHEET_ID is missing');
   }
 
   /**
@@ -515,15 +681,13 @@ export async function appendToSheet(
   ];
 
   /**
-   * Google Sheet range:
+   * Append the submission to the Google Sheet.
    * A through AB = 28 fixed columns.
    */
 
   const range = encodeURIComponent(
     `'${SHEET_TAB}'!A:AB`,
   );
-
-  const sheetId = process.env.GOOGLE_SHEET_ID;
 
   const url =
     `https://sheets.googleapis.com/v4/spreadsheets/` +
@@ -544,7 +708,6 @@ export async function appendToSheet(
     }),
 
     signal: AbortSignal.timeout(10_000),
-
     cache: 'no-store',
   });
 
@@ -553,6 +716,37 @@ export async function appendToSheet(
       `Sheets append failed: ${res.status} ${
         (await res.text()).slice(0, 300)
       }`,
+    );
+  }
+
+  /**
+   * Reset only the newly appended row to white.
+   * A formatting failure must not fail the saved submission.
+   */
+
+  try {
+    const result = (await res.json()) as {
+      updates?: {
+        updatedRange?: string;
+      };
+    };
+
+    const updatedRange = result.updates?.updatedRange;
+
+    if (!updatedRange) {
+      throw new Error(
+        'Google Sheets did not return the updated row range',
+      );
+    }
+
+    await resetRowBackground(
+      sheetId,
+      updatedRange,
+    );
+  } catch (error) {
+    console.error(
+      'Google Sheets row background reset failed:',
+      error,
     );
   }
 }
