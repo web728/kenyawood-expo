@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+/*
+ * Kenya Wood International Expo — design tokens.
+ * Shared company system (NepalWood / BangladeshWood): 1240px content width,
+ * fluid gutter + section rhythm, 7px/14px radii, Bricolage Grotesque + Inter +
+ * Instrument Serif italic. Kenya identity: brochure charcoal + ochre, logo
+ * mahogany, acacia green as a quiet secondary accent.
+ * All UI styling lives in Tailwind utilities; this file only defines tokens.
+ */
+@theme {
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+
+  --color-charcoal-950: #0e0a09;
+  --color-charcoal-900: #161110;
+  --color-charcoal-800: #211917;
+  --color-charcoal-700: #2d2320;
+  --color-charcoal-600: #43352f;
+
+  --color-sand-50: #fbf8f3;
+  --color-sand-100: #f5efe6;
+  --color-sand-200: #ebe1d2;
+  --color-sand-300: #dccbb2;
+  --color-sand-400: #c3ad8e;
+
+  --color-ochre-200: #f6dcbc;
+  --color-ochre-300: #efc28f;
+  --color-ochre-400: #e6a765;
+  --color-ochre-500: #dd9550;
+  --color-ochre-600: #c47a36;
+  --color-ochre-700: #95561c;
+  --color-ochre-800: #6f3f14;
+
+  --color-mahogany-500: #a8401f;
+  --color-mahogany-600: #8b3216;
+  --color-mahogany-700: #6e2610;
+
+  --color-acacia-50: #eaf2ec;
+  --color-acacia-600: #2f5d46;
+  --color-acacia-700: #244a37;
+
+  --color-ink: #1b1412;
+  --color-ink-soft: #4a3d38;
+  --color-ink-muted: #6b5e57;
+  --color-danger: #b42318;
+  --color-danger-50: #fdecea;
+
+  --container-site: 77.5rem;
+  --spacing-gutter: clamp(1.125rem, 3.5vw, 2.5rem);
+  --spacing-section: clamp(4rem, 7vw, 6.5rem);
+  --spacing-header: 4.75rem;
+  --spacing-ticker: 2.375rem;
+
+  --radius-ui: 7px;
+  --radius-panel: 14px;
+
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-marquee: marquee 70s linear infinite;
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--spacing-header) + 1rem);
+  }
+  body {
+    @apply bg-sand-50 font-sans text-base leading-relaxed text-ink antialiased;
+    overflow-x: clip;
+  }
+  ::selection {
+    @apply bg-ochre-300 text-charcoal-950;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ochre-600;
+  }
+}

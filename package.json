@@ -1,0 +1,50 @@
+{
+  "name": "kenya-wood-expo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "images": "node scripts/generate-image-manifest.mjs",
+    "predev": "node scripts/generate-image-manifest.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/generate-image-manifest.mjs",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "db:indexes": "node scripts/create-indexes.mjs",
+    "db:local": "node scripts/local-db.mjs"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "config": {
+    "mongodbMemoryServer": {
+      "disablePostinstall": "1"
+    }
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^7.0.12",
+    "lucide-react": "^1.88.0",
+    "mongodb": "^7.10.0",
+    "motion": "^15.0.1",
+    "next": "^16.5.0",
+    "nodemailer": "^10.6.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.93.0",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "mongodb-memory-server": "^11.4.0",
+    "postcss": "^8.5.34",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "5.9"
+  }
+}

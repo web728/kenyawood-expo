@@ -1,0 +1,15 @@
+{
+  "$comment": "Read by scripts/generate-image-manifest.mjs at build time. Only images inside 'galleryRoot' are gallery-eligible; every other image under public/images is still added to the manifest (for dimensions + blur placeholders) but never shown in the gallery.",
+  "imagesRoot": "public/images",
+  "galleryRoot": "gallery",
+  "extensions": [".jpg", ".jpeg", ".png", ".webp", ".avif"],
+  "excludeFolders": ["site", "logos", "icons", "brand", "og", "partners", "_drafts"],
+  "excludePatterns": ["logo", "icon", "favicon", "placeholder", "sprite", "^_"],
+  "minGalleryWidth": 300,
+  "categories": [
+    { "id": "inauguration", "label": "Inauguration" },
+    { "id": "exhibition-floor", "label": "Exhibition floor" },
+    { "id": "exhibitor-stands", "label": "Exhibitor stands" },
+    { "id": "business-networking", "label": "Business networking" }
+  ]
+}

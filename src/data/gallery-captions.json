@@ -1,0 +1,71 @@
+{
+  "$comment": "Alt text and captions keyed by file name (without extension). Images without an entry get a generated fallback; add an entry for every new photograph.",
+  "kenya-wood-expo-inaugural-ceremony-stage": {
+    "alt": "Dignitaries and organisers on stage at the Kenya Wood International Expo inaugural ceremony",
+    "caption": "Inaugural ceremony on the main stage"
+  },
+  "kenya-wood-expo-inaugural-ceremony-dignitaries": {
+    "alt": "Guests applauding at the ribbon-cutting of Kenya Wood International Expo and Kenya Buildcon",
+    "caption": "Ribbon-cutting with industry and government guests"
+  },
+  "kenya-wood-expo-inaugural-session-panel": {
+    "alt": "Speaker addressing guests in front of the Kenya Wood and Kenya Buildcon inaugural ceremony backdrop",
+    "caption": "Opening session with the co-located Kenya Buildcon expo"
+  },
+  "kenya-wood-expo-opening-session-audience": {
+    "alt": "Seated delegates listening during the opening session of Kenya Wood International Expo in Nairobi",
+    "caption": "Delegates at the opening session"
+  },
+  "exhibition-hall-aisle-visitors": {
+    "alt": "Trade visitors walking an exhibition aisle at the Sarit Expo Centre, Nairobi",
+    "caption": "Visitors on the exhibition floor"
+  },
+  "exhibition-hall-stand-row": {
+    "alt": "Row of exhibitor stands with visitors at Kenya Wood International Expo",
+    "caption": "A row of exhibitor stands"
+  },
+  "exhibition-hall-stand-visitors": {
+    "alt": "Visitors gathering at a corner exhibition stand inside the Sarit Expo Centre hall",
+    "caption": "Visitors at a corner stand"
+  },
+  "guests-touring-exhibition-hall": {
+    "alt": "Guests touring the exhibition hall past the Elite Tools stand after the inauguration",
+    "caption": "Guests touring the hall after the opening"
+  },
+  "green-resources-timber-solutions-stand": {
+    "alt": "Visitors examining timber panels at the Green Resources Timber Solutions stand",
+    "caption": "Timber panels at the Green Resources Timber Solutions stand"
+  },
+  "exhibitor-presenting-wood-surface-samples": {
+    "alt": "Exhibitor showing wood-grain surface samples to a visitor",
+    "caption": "Surface and laminate samples on display"
+  },
+  "elite-tools-stand-product-discussion": {
+    "alt": "Visitors discussing products with an exhibitor at the Elite Tools stand",
+    "caption": "Product discussions at the Elite Tools stand"
+  },
+  "wood-finish-stand-discussion": {
+    "alt": "Guest speaking with an exhibitor at a wood finishing products stand",
+    "caption": "Wood finishing products on show"
+  },
+  "skl-kumar-machines-africa-stand": {
+    "alt": "Crowd of visitors at the SKL Kumar Machines Africa woodworking machinery stand",
+    "caption": "Woodworking machinery at the SKL Kumar Machines Africa stand"
+  },
+  "jat-paints-africa-stand-visitors": {
+    "alt": "Visitors looking at wood coating samples at the JAT Paints Africa stand",
+    "caption": "Coatings and finishes at the JAT Paints Africa stand"
+  },
+  "business-meeting-at-exhibitor-stand": {
+    "alt": "Exhibitors and visitors in conversation at a stand displaying wood products",
+    "caption": "Business conversations at an exhibitor stand"
+  },
+  "one-to-one-business-meeting": {
+    "alt": "Exhibitor and buyer in a seated one-to-one meeting at a stand",
+    "caption": "One-to-one meetings with buyers"
+  },
+  "delegates-networking-exhibition-floor": {
+    "alt": "Delegates networking on the exhibition floor at Kenya Wood International Expo",
+    "caption": "Networking between delegates"
+  }
+}
