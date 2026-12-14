@@ -1,3 +1,4 @@
+
 import type { NextConfig } from 'next';
 
 const securityHeaders = [
@@ -8,7 +9,7 @@ const securityHeaders = [
   { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
 ];
 
-/** Legacy WordPress URLs on kenyawoodexpo.com mapped to their new equivalents (301). */
+/** Legacy WordPress URLs on kenyawoodexpo.com mapped to their new equivalents. */
 const legacyRedirects: { source: string; destination: string }[] = [
   { source: '/home', destination: '/' },
   { source: '/about', destination: '/about-show' },
@@ -31,22 +32,34 @@ const legacyRedirects: { source: string; destination: string }[] = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+
+  // Fix Turbopack worker connection error on hosting server
+  experimental: {
+    turbopackPluginRuntimeStrategy: 'workerThreads',
+  },
+
   images: {
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [640, 828, 1080, 1440, 1920],
     imageSizes: [64, 96, 128, 192, 256, 384],
   },
+
   serverExternalPackages: ['mongodb', 'nodemailer'],
+
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },
-      { source: '/api/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] },
+      {
+        source: '/api/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      },
       {
         source: '/brochure/:file*',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=86400' }],
       },
     ];
   },
+
   async redirects() {
     return legacyRedirects.map((r) => ({ ...r, permanent: true }));
   },
