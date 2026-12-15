@@ -21,9 +21,7 @@ export default function BenefitGrid({ items, onDark }: { items: Benefit[]; onDar
             >
               <Icon aria-hidden="true" className="size-5" />
             </span>
-            <span className={cn('font-display text-sm tabular-nums', onDark ? 'text-sand-400' : 'text-ink-muted')}>
-              {String(i + 1).padStart(2, '0')}
-            </span>
+          
           </div>
           <h3 className={cn('font-display text-lg font-semibold leading-snug', onDark ? 'text-sand-50' : 'text-ink')}>{title}</h3>
           <p className={cn('text-sm leading-relaxed', onDark ? 'text-sand-300' : 'text-ink-soft')}>{text}</p>

@@ -40,31 +40,7 @@ export default function GalleryGrid({ images, categories, pageSize = 12 }: Props
 
   return (
     <div>
-      <div role="group" aria-label="Filter photos by category" className="-mx-gutter mb-8 flex gap-2 overflow-x-auto px-gutter pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
-        {chips.map((c) => {
-          const selected = filter === c.id;
-          return (
-            <button
-              key={c.id}
-              type="button"
-              aria-pressed={selected}
-              onClick={() => {
-                setFilter(c.id);
-                setVisible(pageSize);
-              }}
-              className={cn(
-                'inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors',
-                selected
-                  ? 'border-charcoal-900 bg-charcoal-900 text-sand-50'
-                  : 'border-ink/15 bg-white text-ink-soft hover:border-ink/35 hover:text-ink',
-              )}
-            >
-              {c.label}
-              <span className={cn('text-xs tabular-nums', selected ? 'text-ochre-300' : 'text-ink-muted')}>{counts[c.id] ?? 0}</span>
-            </button>
-          );
-        })}
-      </div>
+    
 
       <ul className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-3 xl:grid-cols-4">
         <AnimatePresence initial={false} mode="popLayout">
@@ -94,7 +70,7 @@ export default function GalleryGrid({ images, categories, pageSize = 12 }: Props
                 />
                 <span aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-end bg-linear-to-t from-charcoal-950/75 via-charcoal-950/0 to-transparent p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 sm:p-4">
                   <span className="flex w-full items-end justify-between gap-3 text-left text-xs text-sand-50 sm:text-sm">
-                    <span className="line-clamp-2">{img.caption}</span>
+                    
                     <Expand aria-hidden="true" className="size-4 shrink-0" />
                   </span>
                 </span>
@@ -105,9 +81,7 @@ export default function GalleryGrid({ images, categories, pageSize = 12 }: Props
       </ul>
 
       <div className="mt-10 flex flex-col items-center gap-3">
-        <p className="text-sm text-ink-muted" aria-live="polite">
-          Showing {shown.length} of {filtered.length} photos
-        </p>
+       
         {visible < filtered.length && (
           <button
             type="button"

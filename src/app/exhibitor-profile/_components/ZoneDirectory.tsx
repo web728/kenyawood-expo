@@ -40,13 +40,11 @@ export default function ZoneDirectory() {
                       <Icon aria-hidden="true" className="size-6" />
                     </span>
                     <div>
-                      <p className="font-display text-xs font-semibold tabular-nums text-ink-muted">Zone {String(i + 1).padStart(2, '0')}</p>
+                   
                       <h3 className="font-display text-xl font-semibold text-ink">{z.title}</h3>
                     </div>
                   </div>
-                  <p className="rounded-full bg-sand-100 px-3 py-1 text-xs font-semibold text-ink-soft">
-                    {z.products.length} categories
-                  </p>
+              
                 </div>
                 <p className="mt-5 max-w-3xl text-sm leading-relaxed text-ink-soft sm:text-base">{z.intro}</p>
                 <ul className="mt-6 grid gap-x-6 gap-y-2 text-sm text-ink sm:grid-cols-2 lg:grid-cols-3">

@@ -67,9 +67,7 @@ export default function Lightbox({ images, index, onClose, onIndex }: Props) {
           transition={{ duration: 0.25 }}
         >
           <div className="flex items-center justify-between px-4 py-3 text-sand-200 sm:px-6">
-            <p className="text-xs tabular-nums tracking-[0.14em]">
-              {String(index + 1).padStart(2, '0')} / {String(images.length).padStart(2, '0')}
-            </p>
+           
             <button
               ref={closeRef}
               type="button"
@@ -104,7 +102,7 @@ export default function Lightbox({ images, index, onClose, onIndex }: Props) {
                   style={{ width: `min(94vw, ${Math.round(img.width * 1.75)}px, calc(72vh * ${(img.width / img.height).toFixed(3)}))` }}
                   className="h-auto rounded-ui object-contain"
                 />
-                <figcaption className="mt-4 max-w-2xl px-4 text-center text-sm text-sand-300">{img.caption}</figcaption>
+                
               </m.figure>
             </AnimatePresence>
 

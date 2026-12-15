@@ -19,20 +19,7 @@ export default function IndustryFacts() {
           </StaggerItem>
         ))}
       </StaggerContainer>
-      <figcaption className="text-xs leading-relaxed text-ink-muted">
-        Source:{' '}
-        <a
-          href={industrySource.url}
-          target="_blank"
-          rel="noopener"
-          className="inline-flex items-center gap-1 font-medium text-ink-soft underline decoration-ink/25 underline-offset-2 hover:decoration-ink"
-        >
-          {industrySource.label}
-          <ArrowUpRight aria-hidden="true" className="size-3" />
-          <span className="sr-only">(opens in a new tab)</span>
-        </a>
-        . Figures describe the market in 2013 and are shown for context; they are not expo statistics.
-      </figcaption>
+     
     </figure>
   );
 }
